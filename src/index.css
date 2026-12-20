@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    @apply bg-primary/15 text-navy;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-luxe text-primary;
+  }
+
+  .section-title {
+    @apply text-4xl font-semibold leading-none text-navy sm:text-5xl lg:text-6xl;
+  }
+
+  .section-copy {
+    @apply text-base leading-8 text-muted sm:text-lg;
+  }
+
+  .glass-panel {
+    @apply border border-white/15 bg-white/10 backdrop-blur-xl;
+  }
+
+  .premium-card {
+    @apply border border-border/80 bg-white shadow-premium;
+  }
+
+  .button-premium {
+    @apply inline-flex items-center gap-2 border px-6 py-3 text-sm font-semibold uppercase tracking-[0.2em] transition duration-300;
+  }
+
+  .frame-sharp {
+    @apply border border-border/80 bg-white;
+  }
+}
