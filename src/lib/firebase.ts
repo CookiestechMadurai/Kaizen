@@ -10,7 +10,7 @@ const firebaseConfig = {
 
 const rawBucket =
   (import.meta.env.VITE_FIREBASE_STORAGE_BUCKET as string | undefined) ||
-  'i-green-tech.firebasestorage.app';
+  'kaizen-5c314.firebasestorage.app';
 
 const storageBucketUrl = rawBucket.startsWith('gs://')
   ? rawBucket
