@@ -5,18 +5,22 @@ const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY as string | undefined,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN as string | undefined,
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID as string | undefined,
-  storageBucket:
-    (import.meta.env.VITE_FIREBASE_STORAGE_BUCKET as string | undefined) ||
-    'i-green-tech.firebasestorage.app',
   appId: import.meta.env.VITE_FIREBASE_APP_ID as string | undefined,
 };
+
+const rawBucket =
+  (import.meta.env.VITE_FIREBASE_STORAGE_BUCKET as string | undefined) ||
+  'i-green-tech.firebasestorage.app';
+
+const storageBucketUrl = rawBucket.startsWith('gs://')
+  ? rawBucket
+  : `gs://${rawBucket}`;
 
 export function isFirebaseStorageConfigured(): boolean {
   return Boolean(
     firebaseConfig.apiKey &&
       firebaseConfig.authDomain &&
       firebaseConfig.projectId &&
-      firebaseConfig.storageBucket &&
       firebaseConfig.appId,
   );
 }
@@ -34,12 +38,12 @@ export async function uploadKaizenMedia(
 ): Promise<string> {
   if (!isFirebaseStorageConfigured()) {
     throw new Error(
-      'Firebase Storage is not configured. Add VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, and VITE_FIREBASE_APP_ID to your .env file.',
+      'Firebase is not configured. Add VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, and VITE_FIREBASE_APP_ID from your Kaizen Firebase project to .env.',
     );
   }
 
   const app = getFirebaseApp();
-  const storage = getStorage(app);
+  const storage = getStorage(app, storageBucketUrl);
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
   const storageRef = ref(
     storage,
